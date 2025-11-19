@@ -1,0 +1,1 @@
+streamlit run "C:\Users\ir911\OneDrive\Desktop\Deploy_Tcc\main.py" 
