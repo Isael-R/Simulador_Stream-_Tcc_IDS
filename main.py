@@ -19,7 +19,7 @@ from typing import Optional
 st.set_page_config(page_title="IDS Stream Simulator", layout="wide")
 
 # -------------------- CONFIGURAR AQUI (opcional) --------------------
-CSV_PATH = r'C:\Users\ir911\OneDrive\Desktop\Deploy_Tcc\02-16-2018.csv'  # ou None
+CSV_PATH = '02-14-2018.csv'  # ou None
 MODEL_PATH = r'C:\Users\ir911\OneDrive\Desktop\Deploy_Tcc\xgb.joblib'   # ou None
 # -------------------------------------------------------------------
 
@@ -115,32 +115,11 @@ def load_model(path: str):
     except Exception as e_xgb2:
         err_xgb2 = str(e_xgb2)
 
-    # tentativa 4: LightGBM
-    try:
-        import lightgbm as lgb
-        booster = lgb.Booster(model_file=path)
-        st.sidebar.success("Modelo LightGBM carregado (Booster).")
-        return _wrap_lgb_booster(booster)
-    except Exception as e_lgb:
-        err_lgb = str(e_lgb)
-
-    # tentativa 5: CatBoost
-    try:
-        from catboost import CatBoostClassifier
-        model = CatBoostClassifier()
-        model.load_model(path)
-        st.sidebar.success("Modelo CatBoost carregado.")
-        return model
-    except Exception as e_cat:
-        err_cat = str(e_cat)
-
     # tudo falhou
     st.sidebar.error("Não foi possível carregar o modelo. Erros:\n"
                      f"joblib: {err_joblib}\n"
                      f"xgboost Booster: {err_xgb}\n"
-                     f"xgboost XGBClassifier: {err_xgb2}\n"
-                     f"lightgbm: {err_lgb}\n"
-                     f"catboost: {err_cat}")
+                     f"xgboost XGBClassifier: {err_xgb2}\n")
     return None
 
 # -------------------- Helpers de inferência e fallback --------------------
